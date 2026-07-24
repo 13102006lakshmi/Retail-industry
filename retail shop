@@ -1,0 +1,50 @@
+products = {
+    "Rice": {"price": 50, "stock": 20},
+    "Sugar": {"price": 40, "stock": 15},
+    "Milk": {"price": 30, "stock": 25},
+    "Oil": {"price": 120, "stock": 10}
+}
+
+bill = 0
+
+while True:
+    print("\n===== RETAIL SHOP MENU =====")
+    print("1. Display Products")
+    print("2. Sell Product")
+    print("3. Exit")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 1:
+        print("\nAvailable Products")
+        print("------------------------------")
+        print("Product\tPrice\tStock")
+        for item in products:
+            print(item, "\t", products[item]["price"], "\t", products[item]["stock"])
+
+    elif choice == 2:
+        name = input("Enter product name: ")
+
+        if name in products:
+            qty = int(input("Enter quantity: "))
+
+            if qty <= products[name]["stock"]:
+                amount = qty * products[name]["price"]
+                products[name]["stock"] -= qty
+                bill += amount
+
+                print("\nProduct Sold Successfully!")
+                print("Amount = Rs.", amount)
+            else:
+                print("Not enough stock available.")
+        else:
+            print("Product not found.")
+
+    elif choice == 3:
+        print("\n===== FINAL BILL =====")
+        print("Total Amount = Rs.", bill)
+        print("Thank You! Visit Again.")
+        break
+
+    else:
+        print("Invalid Choice!")
